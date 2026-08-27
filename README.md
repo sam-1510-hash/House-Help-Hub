@@ -4,8 +4,11 @@ A full-stack web platform connecting working women with verified domestic servic
 ## 🛠️ Tech Stack
 
 Backend : 	Python, Flask Framework
+
 Frontend : 	HTML5, CSS3, JavaScript
+
 Database :	MySQL
+
 Authentication	Flask-Login
 
 ## ✨ Features
@@ -35,32 +38,39 @@ XAMPP (MySQL)
 
 ## Steps
 
-# 1. Clone repository
+1. Clone repository
+   
 git clone https://github.com/your-username/househelp-connect.git
 
 cd househelp-connect
 
-# 2. Create virtual environment
+2. Create virtual environment
+   
 python -m venv venv
 
 venv\Scripts\activate  # Windows
 
 source venv/bin/activate  # Mac/Linux
 
-# 3. Install dependencies
+3. Install dependencies
+   
 pip install -r requirements.txt
 
-# 4. Setup database
-# - Start XAMPP MySQL
-# - Create database: househelp_connect_db
-# - Import database/schema.sql
+5. Setup database
+   
+- Start XAMPP MySQL
+  
+- Create database: househelp_connect_db
+  
+- Import database/schema.sql
 
-# 5. Run application
+5. Run application
+   
 python app.py
 
-# 6. Access: http://localhost:5000
+7. Access: http://localhost:5000
 
-## 📁 Database Schema
+### 📁 Database Schema
 
 Normalization: 1NF, 2NF, 3NF compliant
 
