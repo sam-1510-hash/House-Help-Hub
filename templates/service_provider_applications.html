@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Job Applications</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">Service Provider</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <a href="{{ url_for('service_provider_dashboard') }}" class="nav-item">Overview</a>
+                <a href="#applications" class="nav-item active">Applications</a>
+                <a href="{{ url_for('create_listing') }}" class="nav-item">Create Listing</a>
+                <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                <a href="{{ url_for('profile') }}" class="nav-item">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="applications">
+                <div class="section-header">
+                    <h2>Applications Received</h2>
+                </div>
+
+                {% if applications %}
+                <div class="applications-list">
+                    {% for application in applications %}
+                    <div class="application-card {{ application.status }}">
+                        <div class="application-header">
+                            <h3>{{ application.full_name }}</h3>
+                            <span class="status-badge {{ application.status }}">
+                                {{ application.status|title }}
+                            </span>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Contact Information:</label>
+                            <div class="contact-info">
+                                📧 {{ application.email }} | 📞 {{ application.phone or 'Not provided' }}
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Location:</label>
+                            <span>{{ application.city or 'Not specified' }}</span>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Help Type:</label>
+                            <span>{{ application.help_type or 'Not specified' }}</span>
+                        </div>
+
+                        {% if application.requirements %}
+                        <div class="detail-group">
+                            <label>Requirements:</label>
+                            <span>{{ application.requirements }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="detail-group">
+                            <label>Application Message:</label>
+                            <div class="application-message">
+                                {{ application.application_text }}
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Applied:</label>
+                            <span>{{ application.applied_at.strftime('%B %d, %Y at %H:%M') }}</span>
+                        </div>
+
+                        {% if application.status == 'pending' %}
+                        <div class="application-actions">
+                            <form method="POST" action="{{ url_for('update_application_status', application_id=application.id) }}" style="display: inline;">
+                                <button type="submit" name="status" value="accepted" class="btn btn-primary">Accept Application</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('update_application_status', application_id=application.id) }}" style="display: inline;">
+                                <button type="submit" name="status" value="rejected" class="btn btn-outline">Reject Application</button>
+                            </form>
+                        </div>
+                        {% elif application.status == 'accepted' %}
+                        <div class="application-success">
+                            ✅ Application accepted
+                            {% if application.responded_at %}
+                                on {{ application.responded_at.strftime('%B %d, %Y') }}
+                            {% else %}
+                                - Response date not available
+                            {% endif %}
+                        </div>
+                        {% elif application.status == 'rejected' %}
+                        <div class="application-rejected">
+                            ❌ Application rejected
+                            {% if application.responded_at %}
+                                on {{ application.responded_at.strftime('%B %d, %Y') }}
+                            {% else %}
+                                - Response date not available
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>No Applications Yet</h3>
+                    <p>You haven't received any applications yet. Create listings to attract more clients.</p>
+                    <a href="{{ url_for('create_listing') }}" class="btn btn-primary">Create Listing</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

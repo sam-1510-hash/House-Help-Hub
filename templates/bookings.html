@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Bookings</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">{{ 'Service Provider' if session.user_type == 'service_provider' else 'Help Seeker' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                {% if session.user_type == 'service_provider' %}
+                    <a href="{{ url_for('service_provider_dashboard') }}" class="nav-item">Overview</a>
+                    <a href="{{ url_for('service_provider_applications') }}" class="nav-item">Applications</a>
+                    <a href="{{ url_for('create_listing') }}" class="nav-item">Create Listing</a>
+                    <a href="#bookings" class="nav-item active">Bookings</a>
+                {% else %}
+                    <a href="{{ url_for('employee_help_dashboard') }}" class="nav-item">Overview</a>
+                    <a href="{{ url_for('browse_service_providers') }}" class="nav-item">Find Help</a>
+                    <a href="{{ url_for('my_applications') }}" class="nav-item">My Applications</a>
+                    <a href="#bookings" class="nav-item active">Bookings</a>
+                    <a href="{{ url_for('favorites') }}" class="nav-item">Favorites</a>
+                {% endif %}
+                <a href="{{ url_for('profile') }}" class="nav-item">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="bookings">
+                <div class="section-header">
+                    <h2>{% if session.user_type == 'service_provider' %}Your Service Bookings{% else %}Your Help Bookings{% endif %}</h2>
+                </div>
+
+                {% if bookings %}
+                <div class="applications-list">
+                    {% for booking in bookings %}
+                    <div class="application-card">
+                        <div class="application-header">
+                            <h3>Booking #{{ booking.id }}</h3>
+                            <span class="status-badge {{ booking.status }}">
+                                {{ booking.status|title }}
+                            </span>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <label>{% if session.user_type == 'service_provider' %}Customer{% else %}Service Provider{% endif %}:</label>
+                            <span>
+                                {% if session.user_type == 'service_provider' %}
+                                    {{ booking.customer_name }}
+                                {% else %}
+                                    {{ booking.provider_name }} ({{ booking.service_type }})
+                                {% endif %}
+                            </span>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <label>Date & Time:</label>
+                            <span>
+                                {{ booking.booking_date }} | {{ booking.start_time }} - {{ booking.end_time }}
+                            </span>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <label>Duration:</label>
+                            <span>{{ booking.duration_hours }} hours</span>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <label>Total Amount:</label>
+                            <span class="rate">₹{{ booking.total_amount }}</span>
+                        </div>
+                        
+                        {% if session.user_type == 'service_provider' %}
+                        <div class="detail-group">
+                            <label>Customer Contact:</label>
+                            <div class="contact-info">
+                                📞 {{ booking.customer_phone }} | 📍 {{ booking.customer_city }}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="detail-group">
+                            <label>Provider Contact:</label>
+                            <div class="contact-info">
+                                📞 {{ booking.provider_phone }}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="detail-group">
+                            <label>Application Details:</label>
+                            <div class="application-message">
+                                {{ booking.application_text }}
+                            </div>
+                        </div>
+
+                        {% if booking.status in ['scheduled', 'in_progress'] %}
+                        <div class="application-actions">
+                            <form method="POST" action="{{ url_for('update_booking_status', booking_id=booking.id) }}">
+                                {% if booking.status == 'scheduled' %}
+                                <button type="submit" name="status" value="in_progress" class="btn btn-primary">Start Service</button>
+                                {% endif %}
+                                {% if booking.status == 'in_progress' %}
+                                <button type="submit" name="status" value="completed" class="btn btn-primary">Complete Service</button>
+                                {% endif %}
+                                <button type="submit" name="status" value="cancelled" class="btn btn-outline">Cancel Booking</button>
+                            </form>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>No Bookings Found</h3>
+                    <p>
+                        {% if session.user_type == 'service_provider' %}
+                            You don't have any bookings yet. Applications that you accept will appear here as bookings.
+                        {% else %}
+                            You don't have any bookings yet. When a service provider accepts your application, it will appear here as a booking.
+                        {% endif %}
+                    </p>
+                    {% if session.user_type == 'employee_help' %}
+                    <a href="{{ url_for('browse_service_providers') }}" class="btn btn-primary">Find Service Providers</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Find Service Providers</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">Help Seeker</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <a href="{{ url_for('employee_help_dashboard') }}" class="nav-item">Overview</a>
+                <a href="#browse" class="nav-item active">Find Help</a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">My Applications</a>
+                <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                <a href="{{ url_for('favorites') }}" class="nav-item">Favorites</a>
+                <a href="{{ url_for('profile') }}" class="nav-item">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="browse">
+                <div class="section-header">
+                    <h2>Available Service Providers</h2>
+                </div>
+
+                <div class="profile-card">
+                    <h3>Filter Providers</h3>
+                    <form method="GET" class="auth-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+                            <div class="form-group">
+                                <label>Service Type</label>
+                                <select name="service_type">
+                                    <option value="">All Services</option>
+                                    <option value="House Cleaning" {% if request.args.get('service_type') == 'House Cleaning' %}selected{% endif %}>House Cleaning</option>
+                                    <option value="Cooking" {% if request.args.get('service_type') == 'Cooking' %}selected{% endif %}>Cooking</option>
+                                    <option value="Child Care" {% if request.args.get('service_type') == 'Child Care' %}selected{% endif %}>Child Care</option>
+                                    <option value="Elderly Care" {% if request.args.get('service_type') == 'Elderly Care' %}selected{% endif %}>Elderly Care</option>
+                                    <option value="Pet Care" {% if request.args.get('service_type') == 'Pet Care' %}selected{% endif %}>Pet Care</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" placeholder="Enter city" value="{{ request.args.get('city', '') }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Max Hourly Rate (₹)</label>
+                                <input type="number" name="max_rate" placeholder="e.g., 500" value="{{ request.args.get('max_rate', '') }}">
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                {% if service_providers %}
+                <div class="providers-grid">
+                    {% for provider in service_providers %}
+                    <div class="provider-card">
+                        <div class="provider-header">
+                            <h3>{{ provider.full_name }}</h3>
+                            <div class="provider-rating">
+                                ⭐ {{ "%.1f"|format(provider.average_rating) }} ({{ provider.review_count }} reviews)
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Service Type:</label>
+                            <span>{{ provider.service_type }}</span>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Location:</label>
+                            <span>{{ provider.city or 'Not specified' }}</span>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Hourly Rate:</label>
+                            <span class="rate">₹{{ provider.hourly_rate }}/hour</span>
+                        </div>
+
+                        {% if provider.experience %}
+                        <div class="detail-group">
+                            <label>Experience:</label>
+                            <span>{{ provider.experience }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if provider.skills %}
+                        <div class="detail-group">
+                            <label>Skills:</label>
+                            <span>{{ provider.skills }}</span>
+                        </div>
+                        {% endif %}
+
+                        {% if provider.listing_description %}
+                        <div class="detail-group">
+                            <label>Service Description:</label>
+                            <div class="service-description">
+                                {{ provider.listing_description }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="provider-actions">
+                            <a href="{{ url_for('apply_to_service_provider', provider_id=provider.id) }}" class="btn btn-primary">
+                                Apply for Service
+                            </a>
+                            <a href="{{ url_for('add_to_favorites', provider_id=provider.id) }}" class="btn btn-outline">
+                                Add to Favorites
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>No Providers Found</h3>
+                    <p>No service providers match your current filters. Try adjusting your search criteria.</p>
+                    <a href="{{ url_for('browse_service_providers') }}" class="btn btn-primary">Clear Filters</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

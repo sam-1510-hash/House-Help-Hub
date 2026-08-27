@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Activity History - HouseHelp Connect{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Activity History</h1>
+            <div class="user-menu">
+                {% if session.user_type == 'service_provider' %}
+                    <a href="{{ url_for('service_provider_dashboard') }}" class="btn btn-outline">Back to Dashboard</a>
+                {% else %}
+                    <a href="{{ url_for('employee_help_dashboard') }}" class="btn btn-outline">Back to Dashboard</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <nav class="sidebar-nav">
+    {% if session.user_type == 'service_provider' %}
+
+        <a href="{{ url_for('service_provider_dashboard') }}"
+           class="nav-item {% if request.path == url_for('service_provider_dashboard') %}active{% endif %}">
+           Overview
+        </a>
+
+        <a href="{{ url_for('service_provider_applications') }}"
+           class="nav-item {% if request.path == url_for('service_provider_applications') %}active{% endif %}">
+           Job Applications
+        </a>
+
+        <a href="{{ url_for('bookings') }}"
+           class="nav-item {% if request.path == url_for('bookings') %}active{% endif %}">
+           My Bookings
+        </a>
+
+        <a href="{{ url_for('create_listing') }}"
+           class="nav-item {% if request.path == url_for('create_listing') %}active{% endif %}">
+           Create Listing
+        </a>
+
+        <a href="{{ url_for('activity_history') }}"
+           class="nav-item {% if request.path == url_for('activity_history') %}active{% endif %}">
+           Activity History
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('employee_help_dashboard') }}"
+           class="nav-item {% if request.path == url_for('employee_help_dashboard') %}active{% endif %}">
+           Overview
+        </a>
+
+        <a href="{{ url_for('browse_service_providers') }}"
+           class="nav-item {% if request.path == url_for('browse_service_providers') %}active{% endif %}">
+           Browse Providers
+        </a>
+
+        <a href="{{ url_for('my_applications') }}"
+           class="nav-item {% if request.path == url_for('my_applications') %}active{% endif %}">
+           My Applications
+        </a>
+
+        <a href="{{ url_for('favorites') }}"
+           class="nav-item {% if request.path == url_for('favorites') %}active{% endif %}">
+           Favorites
+        </a>
+
+        <a href="{{ url_for('activity_history') }}"
+           class="nav-item {% if request.path == url_for('activity_history') %}active{% endif %}">
+           Activity History
+        </a>
+
+    {% endif %}
+</nav>
+
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="activity">
+                <div class="section-header">
+                    <h2>Recent Activities</h2>
+                </div>
+
+                {% if activities %}
+                <div class="profile-card">
+                    <div style="overflow-x: auto;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Activity Type</th>
+                                    <th>Description</th>
+                                    <th>IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for activity in activities %}
+                                <tr>
+                                    <td>{{ activity.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                                    <td>
+                                        <span class="status-badge
+                                            {% if activity.activity_type == 'login' %}accepted
+                                            {% elif activity.activity_type == 'logout' %}pending
+                                            {% else %}rejected{% endif %}">
+                                            {{ activity.activity_type|replace('_', ' ')|title }}
+                                        </span>
+                                    </td>
+                                    <td>{{ activity.description }}</td>
+                                    <td><code>{{ activity.ip_address }}</code></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>No Activity History</h3>
+                    <p>Your activities will appear here as you use the platform.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

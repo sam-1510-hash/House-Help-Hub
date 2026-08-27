@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>HouseHelp Connect</h1>
+        <p class="hero-subtitle">Connecting Working Women with Reliable House Help Services</p>
+        <div class="hero-buttons">
+            {% if not session.user_id %}
+                <a href="{{ url_for('signup') }}" class="btn btn-primary">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+            {% else %}
+                <a href="{{ url_for('service_provider_dashboard' if session.user_type == 'service_provider' else 'employee_help_dashboard') }}"
+                   class="btn btn-primary">
+                    Go to Dashboard
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🏠</div>
+            <h3>For Service Providers</h3>
+            <p>Offer your house help services and connect with working women seeking reliable help.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👩‍💼</div>
+            <h3>For Working Women</h3>
+            <p>Find trusted and verified house help services for your home needs.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Easy Search</h3>
+            <p>Find the perfect help with our advanced search and filtering options.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⭐</div>
+            <h3>Verified Providers</h3>
+            <p>All our service providers are verified and rated by the community.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

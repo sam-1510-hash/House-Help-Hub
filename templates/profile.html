@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Profile Management</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">{{ 'Service Provider' if session.user_type == 'service_provider' else 'Help Seeker' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                {% if session.user_type == 'service_provider' %}
+                    <a href="{{ url_for('service_provider_dashboard') }}" class="nav-item">Overview</a>
+                    <a href="{{ url_for('service_provider_applications') }}" class="nav-item">Applications</a>
+                    <a href="{{ url_for('create_listing') }}" class="nav-item">Create Listing</a>
+                    <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                {% else %}
+                    <a href="{{ url_for('employee_help_dashboard') }}" class="nav-item">Overview</a>
+                    <a href="{{ url_for('browse_service_providers') }}" class="nav-item">Find Help</a>
+                    <a href="{{ url_for('my_applications') }}" class="nav-item">My Applications</a>
+                    <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                    <a href="{{ url_for('favorites') }}" class="nav-item">Favorites</a>
+                {% endif %}
+                <a href="#profile" class="nav-item active">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="profile">
+                <div class="section-header">
+                    <h2>Update Your Profile</h2>
+                </div>
+
+                <div class="auth-card">
+                    <form method="POST" class="auth-form">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Basic Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="full_name">Full Name *</label>
+                            <input type="text" id="full_name" name="full_name" required 
+                                   value="{{ user_data.full_name if user_data else '' }}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   value="{{ user_data.phone if user_data else '' }}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" 
+                                   value="{{ user_data.city if user_data else '' }}">
+                        </div>
+
+                        {% if session.user_type == 'service_provider' %}
+                        <h3 style="margin: 2rem 0 1.5rem 0; color: var(--primary);">Service Provider Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="service_type">Service Type</label>
+                            <select id="service_type" name="service_type">
+                                <option value="">Select Service Type</option>
+                                <option value="House Cleaning" {% if role_data and role_data.service_type == 'House Cleaning' %}selected{% endif %}>House Cleaning</option>
+                                <option value="Cooking" {% if role_data and role_data.service_type == 'Cooking' %}selected{% endif %}>Cooking</option>
+                                <option value="Child Care" {% if role_data and role_data.service_type == 'Child Care' %}selected{% endif %}>Child Care</option>
+                                <option value="Elderly Care" {% if role_data and role_data.service_type == 'Elderly Care' %}selected{% endif %}>Elderly Care</option>
+                                <option value="Pet Care" {% if role_data and role_data.service_type == 'Pet Care' %}selected{% endif %}>Pet Care</option>
+                                <option value="Other" {% if role_data and role_data.service_type == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="experience">Experience</label>
+                            <input type="text" id="experience" name="experience" 
+                                   value="{{ role_data.experience if role_data else '' }}" 
+                                   placeholder="e.g., 3 years">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills">Skills</label>
+                            <textarea id="skills" name="skills" rows="3" 
+                                      placeholder="List your skills...">{{ role_data.skills if role_data else '' }}</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hourly_rate">Hourly Rate (₹)</label>
+                            <input type="number" id="hourly_rate" name="hourly_rate" min="100" 
+                                   value="{{ role_data.hourly_rate if role_data else '200' }}">
+                        </div>
+                        {% else %}
+                        <h3 style="margin: 2rem 0 1.5rem 0; color: var(--primary);">Help Seeker Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="help_type">Type of Help Needed</label>
+                            <select id="help_type" name="help_type">
+                                <option value="">Select Help Type</option>
+                                <option value="House Cleaning" {% if role_data and role_data.help_type == 'House Cleaning' %}selected{% endif %}>House Cleaning</option>
+                                <option value="Cooking" {% if role_data and role_data.help_type == 'Cooking' %}selected{% endif %}>Cooking</option>
+                                <option value="Child Care" {% if role_data and role_data.help_type == 'Child Care' %}selected{% endif %}>Child Care</option>
+                                <option value="Elderly Care" {% if role_data and role_data.help_type == 'Elderly Care' %}selected{% endif %}>Elderly Care</option>
+                                <option value="Pet Care" {% if role_data and role_data.help_type == 'Pet Care' %}selected{% endif %}>Pet Care</option>
+                                <option value="Other" {% if role_data and role_data.help_type == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="requirements">Requirements</label>
+                            <textarea id="requirements" name="requirements" rows="3" 
+                                      placeholder="Describe your requirements...">{{ role_data.requirements if role_data else '' }}</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="schedule_preference">Schedule Preference</label>
+                            <select id="schedule_preference" name="schedule_preference">
+                                <option value="Flexible" {% if role_data and role_data.schedule_preference == 'Flexible' %}selected{% endif %}>Flexible</option>
+                                <option value="Weekdays" {% if role_data and role_data.schedule_preference == 'Weekdays' %}selected{% endif %}>Weekdays</option>
+                                <option value="Weekends" {% if role_data and role_data.schedule_preference == 'Weekends' %}selected{% endif %}>Weekends</option>
+                                <option value="Morning" {% if role_data and role_data.schedule_preference == 'Morning' %}selected{% endif %}>Morning</option>
+                                <option value="Evening" {% if role_data and role_data.schedule_preference == 'Evening' %}selected{% endif %}>Evening</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget_range">Budget Range (₹)</label>
+                            <input type="text" id="budget_range" name="budget_range"
+                                   value="{{ role_data.budget_range if role_data else '' }}"
+                                   placeholder="e.g., 200-300">
+                        </div>
+                        {% endif %}
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                            <a href="{{ url_for('service_provider_dashboard' if session.user_type == 'service_provider' else 'employee_help_dashboard') }}"
+                               class="btn btn-outline">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

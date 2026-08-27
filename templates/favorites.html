@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Favorite Providers</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">Help Seeker</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <a href="{{ url_for('employee_help_dashboard') }}" class="nav-item">Overview</a>
+                <a href="{{ url_for('browse_service_providers') }}" class="nav-item">Find Help</a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">My Applications</a>
+                <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                <a href="#favorites" class="nav-item active">Favorites</a>
+                <a href="{{ url_for('profile') }}" class="nav-item">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="favorites">
+                <div class="section-header">
+                    <h2>Favorite Service Providers</h2>
+                </div>
+
+                {% if favorites %}
+                <div class="providers-grid">
+                    {% for favorite in favorites %}
+                    <div class="provider-card">
+                        <div class="provider-header">
+                            <h3>{{ favorite.full_name }}</h3>
+                            <div class="provider-rating">
+                                ⭐ {{ "%.1f"|format(favorite.average_rating) }} rating
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Service Type:</label>
+                            <span>{{ favorite.service_type }}</span>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Location:</label>
+                            <span>{{ favorite.city or 'Not specified' }}</span>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Hourly Rate:</label>
+                            <span class="rate">₹{{ favorite.hourly_rate }}/hour</span>
+                        </div>
+
+                        {% if favorite.experience %}
+                        <div class="detail-group">
+                            <label>Experience:</label>
+                            <span>{{ favorite.experience }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="provider-actions">
+                            <a href="{{ url_for('apply_to_service_provider', provider_id=favorite.id) }}" class="btn btn-primary">
+                                Apply for Service
+                            </a>
+                            <a href="{{ url_for('remove_favorite', provider_id=favorite.id) }}" class="btn btn-outline">
+                                Remove from Favorites
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>No Favorite Providers</h3>
+                    <p>You haven't added any providers to favorites yet. Browse service providers and add your favorites for quick access.</p>
+                    <a href="{{ url_for('browse_service_providers') }}" class="btn btn-primary">Browse Providers</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Create Service Listing</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">Service Provider</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <a href="{{ url_for('service_provider_dashboard') }}" class="nav-item">Overview</a>
+                <a href="{{ url_for('service_provider_applications') }}" class="nav-item">Applications</a>
+                <a href="#create-listing" class="nav-item active">Create Listing</a>
+                <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                <a href="{{ url_for('profile') }}" class="nav-item">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="create-listing">
+                <div class="section-header">
+                    <h2>Create New Service Listing</h2>
+                </div>
+
+                <div class="auth-card">
+                    <form method="POST" class="auth-form">
+                        <div class="form-group">
+                            <label for="title">Listing Title *</label>
+                            <input type="text" id="title" name="title" required
+                                   placeholder="e.g., Professional House Cleaning Services">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Service Description *</label>
+                            <textarea id="description" name="description" rows="4" required
+                                      placeholder="Describe your services in detail..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service_type">Service Type *</label>
+                            <select id="service_type" name="service_type" required>
+                                <option value="">Select Service Type</option>
+                                <option value="House Cleaning">House Cleaning</option>
+                                <option value="Cooking">Cooking</option>
+                                <option value="Child Care">Child Care</option>
+                                <option value="Elderly Care">Elderly Care</option>
+                                <option value="Pet Care">Pet Care</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hourly_rate">Hourly Rate (₹) *</label>
+                            <input type="number" id="hourly_rate" name="hourly_rate" required min="100" value="200">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="availability">Availability</label>
+                            <select id="availability" name="availability">
+                                <option value="Flexible">Flexible</option>
+                                <option value="Weekdays">Weekdays</option>
+                                <option value="Weekends">Weekends</option>
+                                <option value="Morning">Morning</option>
+                                <option value="Evening">Evening</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Create Listing</button>
+                            <a href="{{ url_for('service_provider_dashboard') }}" class="btn btn-outline">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

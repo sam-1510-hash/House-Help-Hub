@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2 class="auth-title">Join HouseHelp Connect</h2>
+        <p class="auth-subtitle">Create your account</p>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="full_name">Full Name *</label>
+                <input type="text" id="full_name" name="full_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" required minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city">
+            </div>
+
+            <div class="form-group">
+                <label for="user_type">I want to *</label>
+                <select id="user_type" name="user_type" required onchange="toggleUserTypeFields()">
+                    <option value="">Select Option</option>
+                    <option value="service_provider">Provide Services</option>
+                    <option value="employee_help">Find Help Services</option>
+                </select>
+            </div>
+
+            <!-- Service Provider Fields -->
+            <div id="provider-fields" class="user-type-fields" style="display: none;">
+                <div class="form-group">
+                    <label for="service_type">Service Type *</label>
+                    <select id="service_type" name="service_type">
+                        <option value="">Select Service Type</option>
+                        <option value="House Cleaning">House Cleaning</option>
+                        <option value="Cooking">Cooking</option>
+                        <option value="Child Care">Child Care</option>
+                        <option value="Elderly Care">Elderly Care</option>
+                        <option value="Pet Care">Pet Care</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience</label>
+                    <input type="text" id="experience" name="experience" placeholder="e.g., 3 years">
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Skills</label>
+                    <textarea id="skills" name="skills" rows="3" placeholder="List your skills..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="hourly_rate">Hourly Rate (₹)</label>
+                    <input type="number" id="hourly_rate" name="hourly_rate" value="200" min="100">
+                </div>
+            </div>
+
+            <!-- Employee Help Fields -->
+            <div id="employee-fields" class="user-type-fields" style="display: none;">
+                <div class="form-group">
+                    <label for="help_type">Type of Help Needed</label>
+                    <select id="help_type" name="help_type">
+                        <option value="">Select Help Type</option>
+                        <option value="House Cleaning">House Cleaning</option>
+                        <option value="Cooking">Cooking</option>
+                        <option value="Child Care">Child Care</option>
+                        <option value="Elderly Care">Elderly Care</option>
+                        <option value="Pet Care">Pet Care</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirements">Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="3" placeholder="Describe your requirements..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="schedule_preference">Schedule Preference</label>
+                    <select id="schedule_preference" name="schedule_preference">
+                        <option value="Flexible">Flexible</option>
+                        <option value="Weekdays">Weekdays</option>
+                        <option value="Weekends">Weekends</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Evening">Evening</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget_range">Budget Range (₹)</label>
+                    <input type="text" id="budget_range" name="budget_range" placeholder="e.g., 200-300">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

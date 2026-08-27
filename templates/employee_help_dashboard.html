@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="header-content">
+            <h1>Welcome, {{ user_data.full_name }}</h1>
+            <div class="user-menu">
+                <span class="status-badge verified">Help Seeker</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <a href="#overview" class="nav-item active">Overview</a>
+                <a href="{{ url_for('browse_service_providers') }}" class="nav-item">Find Help</a>
+                <a href="{{ url_for('my_applications') }}" class="nav-item">My Applications</a>
+                <a href="{{ url_for('bookings') }}" class="nav-item">Bookings</a>
+                <a href="{{ url_for('favorites') }}" class="nav-item">Favorites</a>
+                <a href="{{ url_for('profile') }}" class="nav-item">Profile</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="content-section active" id="overview">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">{{ total_applications }}</div>
+                        <div class="stat-label">Total Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">{{ pending_applications }}</div>
+                        <div class="stat-label">Pending Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">{{ accepted_applications }}</div>
+                        <div class="stat-label">Accepted Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">{{ providers_count }}</div>
+                        <div class="stat-label">Available Providers</div>
+                    </div>
+                </div>
+
+                <div class="actions-grid">
+                    <div class="action-card">
+                        <h3>Find Help</h3>
+                        <p>Browse and search for reliable service providers</p>
+                        <a href="{{ url_for('browse_service_providers') }}" class="btn btn-primary">Browse Providers</a>
+                    </div>
+                    <div class="action-card">
+                        <h3>My Applications</h3>
+                        <p>Track the status of your service applications</p>
+                        <a href="{{ url_for('my_applications') }}" class="btn btn-secondary">View Applications</a>
+                    </div>
+                    <div class="action-card">
+                        <h3>My Bookings</h3>
+                        <p>Manage your scheduled service bookings</p>
+                        <a href="{{ url_for('bookings') }}" class="btn btn-outline">View Bookings</a>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <h3>Profile Information</h3>
+                        <div class="info-group">
+                            <span>Help Type:</span>
+                            <span>{{ user_data.help_type or 'Not specified' }}</span>
+                        </div>
+                        <div class="info-group">
+                            <span>Schedule Preference:</span>
+                            <span>{{ user_data.schedule_preference or 'Flexible' }}</span>
+                        </div>
+                        <div class="info-group">
+                            <span>Budget Range:</span>
+                            <span>{{ user_data.budget_range or 'Not specified' }}</span>
+                        </div>
+                        <div class="info-group">
+                            <span>City:</span>
+                            <span>{{ user_data.city or 'Not specified' }}</span>
+                        </div>
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline btn-full">Edit Profile</a>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Recent Activity</h3>
+                        {% if recent_activity %}
+                            {% for activity in recent_activity %}
+                            <div class="info-group">
+                                <span>{{ activity.activity_type|title }}</span>
+                                <span>{{ activity.created_at.strftime('%m/%d %H:%M') }}</span>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p>No recent activity</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
